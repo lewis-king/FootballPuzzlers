@@ -13,7 +13,7 @@ export async function buy(sku: string, onOwned: (sku: string) => void): Promise<
   onOwned(sku);
   return { ok: true, simulated: true };
 }
-export async function restore(_onOwned: (sku: string) => void) {
+export async function restore(_onOwned: (sku: string) => void, _opts: { askStore?: boolean } = {}) {
   await new Promise((r) => setTimeout(r, 500));
   return { ok: true, found: [] as string[], simulated: true };
 }

@@ -36,7 +36,7 @@ export default function Settings() {
   };
   const onRestore = async () => {
     setRestoreNote('Checking…');
-    const r = await restore((sku) => setPurchased([sku]));
+    const r = await restore((sku) => setPurchased([sku]), { askStore: true });
     setRestoreNote(!r.ok ? "Couldn't reach the store" : r.found.length ? `Restored ${r.found.length}` : 'Nothing to restore');
   };
   const toggleAlerts = async () => {

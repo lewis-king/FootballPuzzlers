@@ -82,15 +82,17 @@ export async function buy(sku: string, onOwned: (sku: string) => void): Promise<
   });
 }
 
-/** Ask the store what this account owns. Used quietly at launch and from Restore purchases. */
-export async function restore(onOwned: (sku: string) => void) {
+/** Ask the store what this account owns. At launch it only reads what the phone already knows
+ * (askStore false), because a full sync makes iOS ask for the Apple ID password. Restore purchases
+ * in Settings passes askStore true. */
+export async function restore(onOwned: (sku: string) => void, { askStore = false } = {}) {
   if (SIMULATE_STORE) {
     await new Promise((r) => setTimeout(r, 500));
     return { ok: true, found: [] as string[], simulated: true };
   }
   if (!(await startBilling(onOwned))) return { ok: false, found: [] as string[], unavailable: true };
   try {
-    await iap().restorePurchases().catch(() => {});
+    if (askStore) await iap().restorePurchases().catch(() => {});
     const owned = (await iap().getAvailablePurchases()).filter((p) => SKUS.includes(p.productId) && p.purchaseState === 'purchased');
     for (const p of owned) {
       await iap().finishTransaction({ purchase: p, isConsumable: false }).catch(() => {});
