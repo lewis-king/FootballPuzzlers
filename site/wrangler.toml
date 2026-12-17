@@ -14,6 +14,9 @@ binding = "ASSETS"
 directory = "./dist"
 html_handling = "auto-trailing-slash"
 not_found_handling = "404-page"
+# Without this, a browser visiting /go/... gets the 404 page and worker.js never runs (curl still redirects,
+# so test with: curl -H "Sec-Fetch-Mode: navigate").
+run_worker_first = ["/go/*", "/e"]
 
 # Store clicks and engagement, anonymous (see worker.js). Free tier.
 [[analytics_engine_datasets]]
