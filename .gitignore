@@ -60,3 +60,18 @@ buck-out/
 # Cloudflare wrangler local cache (holds account details)
 .wrangler/
 __pycache__/
+
+# video factory: outputs and generated audio are rebuilt from scripts
+marketing/video/out/
+marketing/video/voice/
+marketing/video/props/
+marketing/video/public/audio/
+marketing/video/public/loops/
+marketing/posting/state.db
+marketing/posting/videos/
+marketing/posting/review.html
+marketing/video/voice/
+marketing/video/public/scenes/
+marketing/video/scenes/*.png
+marketing/video-old-samples/
+marketing/samples/

@@ -61,6 +61,8 @@ People loved this game because it was tricky. A question should make you stop an
 
 The full house style, with more examples, is `question-factory/STYLE.md`. How to run the factory is in `.claude/skills/question-builder/SKILL.md`, and `AGENTS.md` has the rules for AI agents working in this repo.
 
+**To rethink later: the "English?" clue.** It means born in England, so Haaland (born in Leeds, plays for Norway) comes up as English: YES. It's true by our rule, but it scrambles people's heads, because most read "English?" as "plays for England". Lewis flagged this on 22 December 2026. Nothing has changed yet; decide it before the next pack, since it affects the clue's name, How to Play and the flags on existing questions.
+
 ## How the question factory works
 
 New packs are written and checked by `question-factory/`, a pipeline that runs on one machine with an RTX 5090. It uses two open-weight models through Ollama: **Gemma 4 31B** (Google) and **Qwen 3.8 27B** (Alibaba). There are no API calls and nothing to pay per question. The app never calls a model: questions are made ahead of time and ship as data.

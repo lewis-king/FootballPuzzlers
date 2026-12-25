@@ -40,6 +40,15 @@ export default {
       return Response.redirect(STORES[go[1]], 302);
     }
 
+    // One link for social bios and videos: /go/app?from=youtube sends a phone to its own store,
+    // and anything else to the home page, where both buttons are.
+    if (/^\/go\/app\/?$/.test(url.pathname)) {
+      const from = url.searchParams.get('from') || '';
+      const store = { ios: 'appstore', android: 'play' }[device(request.headers.get('user-agent') || '')];
+      record(env, request, store ? 'store_' + store : 'link_home', from);
+      return Response.redirect(store ? STORES[store] : url.origin + '/', 302);
+    }
+
     // Engagement pings from the page (navigator.sendBeacon): an event name and an optional detail.
     if (url.pathname === '/e' && request.method === 'POST') {
       const [event, detail] = (await request.text()).slice(0, 80).split(':');
