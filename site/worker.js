@@ -7,6 +7,7 @@ import { go, record } from './clicks.js';
 
 const STORES = {
   appstore: 'https://apps.apple.com/app/id1338147291',
+  applePt: '118951235', // Apple's provider number: public, the same for every app of ours
   play: 'https://play.google.com/store/apps/details?id=com.footballtrivia',
 };
 // The only events the page may send, so the log can't fill with junk.
