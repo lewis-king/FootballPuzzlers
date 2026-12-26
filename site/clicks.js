@@ -19,10 +19,12 @@ export function device(ua = '') {
 export function record(env, request, event, detail = '') {
   const ua = request.headers.get('user-agent') ?? ''
   if (BOT.test(ua)) return
+  // Opening a page, or the page sending something. Loading a link's icon or a preview is neither.
+  const mode = request.headers.get('sec-fetch-mode'), person = mode === 'navigate' || (mode && request.method === 'POST')
   try {
     env.EVENTS?.writeDataPoint({
       indexes: [event],
-      blobs: [event, String(detail).slice(0, 32), request.cf?.country ?? '', device(ua), request.headers.has('sec-fetch-mode') ? 'person' : ''],
+      blobs: [event, String(detail).slice(0, 32), request.cf?.country ?? '', device(ua), person ? 'person' : ''],
       doubles: [1],
     })
   } catch {
