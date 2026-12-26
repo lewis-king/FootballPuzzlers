@@ -26,7 +26,7 @@ If you email me, I'll use your email address and what you send only to reply to 
 
 ## This website
 
-This site uses no cookies and no advertising trackers. To see how the page is used, it counts visits and a few anonymous steps (reaching each part of the page, trying the sample question, tapping a store button) with Cloudflare Web Analytics and Cloudflare's own event counts. These record the step, your country and the type of device, and nothing that identifies you: no IP address, no cookie and no id. They aren't shared with anyone. The site is hosted on Cloudflare, which keeps short-lived server logs, such as IP addresses, for security.
+This site uses no cookies and no advertising trackers. To see how the page is used, it counts visits and a few anonymous steps (reaching each part of the page, trying the sample question, tapping a store button) with Cloudflare Web Analytics and Cloudflare's own event counts. These record the step, your country, the type of device and, for a store button, which link you came from (one on YouTube, for example), and nothing that identifies you: no IP address, no cookie and no id. They aren't shared with anyone. The site is hosted on Cloudflare, which keeps short-lived server logs, such as IP addresses, for security.
 
 ## Children
 
